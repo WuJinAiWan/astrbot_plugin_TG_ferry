@@ -25,5 +25,17 @@
     "type": "bool",
     "description": "转发自身消息",
     "default": true
+  },
+  "unread_check_delay": {
+    "type": "float",
+    "description": "未读判定延迟(秒)",
+    "hint": "收到消息后等待多久再查询 Telegram 已读状态 为 0 表示关闭未读判断",
+    "default": 3.0
+  },
+  "forward_when_unread_unknown": {
+    "type": "bool",
+    "description": "查不到已读状态时仍然转发",
+    "hint": "关闭时查询失败或拿不到会话状态则跳过不转发",
+    "default": false
   }
 }
