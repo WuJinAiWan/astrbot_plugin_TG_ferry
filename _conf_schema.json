@@ -1,0 +1,24 @@
+{
+  "channels": {
+    "type": "list",
+    "description": "启用范围",
+    "default": [
+      "private"
+    ],
+    "render_type": "checkbox",
+    "options": [
+      "private",
+      "group"
+    ],
+    "labels": [
+      "私聊",
+      "群聊"
+    ]
+  },
+  "sessions": {
+    "type": "list",
+    "description": "转发会话",
+    "default": [],
+    "_special": "umo"
+  }
+}
