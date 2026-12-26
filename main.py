@@ -19,30 +19,18 @@ class MyPlugin(Star):
         super().__init__(context)
         self.config = config
 
-    # ---------------- 配置读取 ----------------
-
     def _target_umos(self) -> list[str]:
-        """读取在 WebUI 中勾选的转发目标会话（UMO 列表）。
-
-        值来源于 `_conf_schema.json` 的 `sessions` 字段，形如
-        `platform_id:MessageType:session_id`，可直接传给 context.send_message。
-        """
+        """读取在 WebUI 中勾选的转发目标会话"""
         raw = self.config.get("sessions") or []
         return [str(item).strip() for item in raw if str(item).strip()]
 
     def _channel_enabled(self, channel: str) -> bool:
-        """channels 配置项控制转发哪些会话类型：`private` / `group`。"""
+        """channels 配置项控制转发哪些会话类型"""
         return channel in (self.config.get("channels") or [])
-
-    # ---------------- 内容组装 ----------------
 
     @staticmethod
     def _format_forward_text(event: AstrMessageEvent, is_group: bool) -> str:
-        """把事件拼成一条带来源信息的文本。
-
-        用 get_message_outline() 而不是 get_message_str()，这样图片等非文本
-        消息会以 [图片] 之类的占位符保留下来；空消息返回空字符串。
-        """
+        """把事件拼成一条带来源信息的文本"""
         content = (event.get_message_outline() or "").strip()
         if not content:
             return ""
@@ -64,17 +52,13 @@ class MyPlugin(Star):
             text = text[:MAX_TEXT_LENGTH] + "…(内容过长已截断)"
         return text
 
-    # ---------------- 转发 ----------------
-
     async def _forward(self, event: AstrMessageEvent, *, is_group: bool) -> None:
         if event.get_platform_name() != SOURCE_PLATFORM_NAME:
             return
         if not self._channel_enabled("group" if is_group else "private"):
             return
 
-        # UserBot 会收到自己发出的消息，这里直接跳过，避免转发回环
-        self_id = event.get_self_id()
-        if self_id and event.get_sender_id() == self_id:
+        if (not self.config.forwardSelf and event.self_id == event.sender.user_id):
             return
 
         text = self._format_forward_text(event, is_group)
@@ -82,7 +66,6 @@ class MyPlugin(Star):
             return
 
         source_umo = event.unified_msg_origin
-        # 不回发给来源会话，避免“自己转发给自己”
         targets = [umo for umo in self._target_umos() if umo != source_umo]
         if not targets:
             return

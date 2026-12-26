@@ -1,6 +1,6 @@
 # Keep the name and author **STABLE** after publishing. Together they form the plugin ID.
 name: astrbot_plugin_TG_ferry
 author: WuJin
-version: "v1.0.0"
+version: "v1.1.0"
 desc: 基于Telegram_UserBot的Telegram聊天转发插件
 repo: https://github.com/WuJinAiWan/astrbot_plugin_TG_ferry

@@ -20,5 +20,10 @@
     "description": "转发会话",
     "default": [],
     "_special": "umo"
+  },
+  "forwardSelf": {
+    "type": "bool",
+    "description": "转发自身消息",
+    "default": true
   }
 }
